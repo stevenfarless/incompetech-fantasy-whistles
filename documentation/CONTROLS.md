@@ -202,6 +202,10 @@ Toasts: `Settings copied`, `Learned MIDI exported`, `Learned MIDI cleared`,
 | `whistles-midi-learn-v1` | Learned mappings `{param: {ch, cc}}` |
 | `ocarina-kbvel` | Expression pad computer-key velocity (0–1) |
 
+The Dynamics choice is one of the 20 saved params, so once it is
+switched to Mod it stays Mod on later loads; Velocity is only the
+fresh-load default.
+
 ## Header and footer
 
 - Header: title `Fantasy Ensemble: Whistles`, `MIDI Learn` pill,
