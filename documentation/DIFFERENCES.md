@@ -65,7 +65,15 @@ claimed to be the original's code; each item says what was done instead.
   `#F0A060` and shows only while a note sounds (no dot at rest); the
   centre tick is 24px gold `#E8C27A` over a `#3A2F22` scale line. Held
   keys are `#E8C27A`; muted white keys `#4A3E30`, muted black keys
-  `#1A140F`.
+  `#1A140F`. The recreation's grid (237px / 547px columns, centre
+  column inset 4px left / 17px right, main right padding 24px) puts
+  the keyboard at x=362, the panels at x=265, the note at x=269, and
+  the spectrum label at x=831, matching the original's measured
+  anchors within a few px. Remaining sub-6px deltas: the keyboard is
+  1410px wide vs the original's 1416px, the wheels sit ~10px left of
+  the original's, and the octave labels are tan `#c9a36a` as measured.
+  On a 390px phone viewport the page has ~5px of horizontal overflow
+  (pre-existing; the slider-row columns were narrowed to reduce it).
 - **Audio load.** The engine's `getViz` exposes a `load` field, but the
   engine never updates it (it stays 0). The worklet measures its own
   `process()` time fraction instead and posts average and peak. The
