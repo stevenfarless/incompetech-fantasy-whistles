@@ -136,7 +136,7 @@
       comp.attack.value = 0.003;
       comp.release.value = 0.25;
       analyser = actx.createAnalyser();
-      analyser.fftSize = 2048;
+      analyser.fftSize = 8192;
       analyser.smoothingTimeConstant = 0.8;
 
       workletNode.connect(dryGain);
@@ -235,13 +235,15 @@
     sctx.lineWidth = 1.5;
     sctx.beginPath();
     if (analyser) {
-      if (!freqData) freqData = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(freqData);
+      if (!freqData) freqData = new Float32Array(analyser.frequencyBinCount);
+      analyser.getFloatFrequencyData(freqData);
       var nyq = actx.sampleRate / 2;
+      var minDb = -90, maxDb = 0;
       for (var x = 0; x <= s.w; x++) {
         var f = 100 * Math.pow(120, x / s.w);
         var bin = Math.min(freqData.length - 1, Math.floor(f / nyq * freqData.length));
-        var y = s.h - (freqData[bin] / 255) * (s.h - 2) - 1;
+        var db = Math.max(minDb, Math.min(maxDb, freqData[bin]));
+        var y = s.h - ((db - minDb) / (maxDb - minDb)) * (s.h - 2) - 1;
         if (x === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
       }
     } else {

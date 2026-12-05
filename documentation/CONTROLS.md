@@ -9,13 +9,13 @@ the engine value × 100 unless noted.
 
 | # | Instrument | Range | MIDI notes |
 |---|---|---|---|
-| 0 (default) | Ocarina | A4–F6 | 69–89 |
-| 1 | Bass Ocarina | A#3–F5 | 58–77 |
-| 2 | Tin Whistle in C | C5–C7 | 72–96 |
-| 3 | Tin Whistle in D | D5–D7 | 74–98 |
-| 4 | Conical Whistle in D | C5–D7 | 72–98 |
-| 5 | Conic Tin Whistle in C | C5–D7 | 72–98 |
-| 6 | Tenor Recorder | C4–D6 | 60–86 |
+| 0 (default) | Ocarina | A4 to F6 | 69–89 |
+| 1 | Bass Ocarina | A#3 to F5 | 58–77 |
+| 2 | Tin Whistle in C | C5 to C7 | 72–96 |
+| 3 | Tin Whistle in D | D5 to D7 | 74–98 |
+| 4 | Conical Whistle in D | C5 to D7 | 72–98 |
+| 5 | Conic Tin Whistle in C | C5 to D7 | 72–98 |
+| 6 | Tenor Recorder | C4 to D6 | 60–86 |
 
 Notes outside the chosen instrument's range are silent. The range label
 under the instrument list updates per instrument.

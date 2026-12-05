@@ -45,8 +45,12 @@ claimed to be the original's code; each item says what was done instead.
   main-thread gain stays at 1.0.
 - **Spectrum and waveform.** Drawn from an AnalyserNode on the dry
   worklet output (pre-room), plus `Engine.prototype.getViz` for the note
-  name, frequency, cents, and held-note count. The original's exact tap
-  point and smoothing are unknown.
+  name, frequency, cents, and held-note count. The spectrum uses float
+  dB data (-90 to 0 dB, log 100 Hz to 12 kHz) with an 8192-point FFT,
+  chosen because it renders the fundamental as the sharp spike the
+  original shows; the waveform draws only enough samples for ~7 cycles
+  at the sounding pitch. The original's exact tap point, FFT size, and
+  smoothing are unknown.
 - **Note readout.** Frequency and cents come from the engine's live
   state (`getViz` plus the engine's `cents` property). At rest the
   readouts show the `· cents` / `· Hz` placeholders and the last note

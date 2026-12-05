@@ -126,9 +126,9 @@ AudioWorklet `addModule` needs http/https, so the app must be served
 - Instrument buttons (type 0–6): Ocarina (default), Bass Ocarina,
   Tin Whistle in C, Tin Whistle in D, Conical Whistle in D,
   Conic Tin Whistle in C, Tenor Recorder. Range label under the list updates
-  per instrument: Ocarina A4–F6, Bass Ocarina A#3–F5, Tin Whistle in C C5–C7,
-  Tin Whistle in D D5–D7, Conical Whistle in D C5–D7, Conic Tin Whistle in C
-  C5–D7, Tenor Recorder C4–D6. Notes outside the range are silent.
+  per instrument: Ocarina A4 to F6, Bass Ocarina A#3 to F5, Tin Whistle in C C5 to C7,
+  Tin Whistle in D D5 to D7, Conical Whistle in D C5 to D7, Conic Tin Whistle in C
+  C5 to D7, Tenor Recorder C4 to D6. Notes outside the range are silent.
 - Slider hover descriptions (verbatim tooltips):
   - Breath drift: `Blowing harder makes a duct flute go sharp, softer goes flat. 100% is as much as the real instrument`
   - Keep in tune: full text was truncated in inspection (`…0%: none, the pi…`);

@@ -26,13 +26,13 @@
   };
 
   var INSTRUMENTS = [
-    { name: 'Ocarina', lo: 69, hi: 89, range: 'A4–F6' },
-    { name: 'Bass Ocarina', lo: 58, hi: 77, range: 'A#3–F5' },
-    { name: 'Tin Whistle in C', lo: 72, hi: 96, range: 'C5–C7' },
-    { name: 'Tin Whistle in D', lo: 74, hi: 98, range: 'D5–D7' },
-    { name: 'Conical Whistle in D', lo: 72, hi: 98, range: 'C5–D7' },
-    { name: 'Conic Tin Whistle in C', lo: 72, hi: 98, range: 'C5–D7' },
-    { name: 'Tenor Recorder', lo: 60, hi: 86, range: 'C4–D6' }
+    { name: 'Ocarina', lo: 69, hi: 89, range: 'A4 to F6' },
+    { name: 'Bass Ocarina', lo: 58, hi: 77, range: 'A#3 to F5' },
+    { name: 'Tin Whistle in C', lo: 72, hi: 96, range: 'C5 to C7' },
+    { name: 'Tin Whistle in D', lo: 74, hi: 98, range: 'D5 to D7' },
+    { name: 'Conical Whistle in D', lo: 72, hi: 98, range: 'C5 to D7' },
+    { name: 'Conic Tin Whistle in C', lo: 72, hi: 98, range: 'C5 to D7' },
+    { name: 'Tenor Recorder', lo: 60, hi: 86, range: 'C4 to D6' }
   ];
 
   function defaultSettings() {
