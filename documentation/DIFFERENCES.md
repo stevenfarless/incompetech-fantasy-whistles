@@ -69,9 +69,10 @@ claimed to be the original's code; each item says what was done instead.
   column inset 4px left / 17px right, main right padding 24px) puts
   the keyboard at x=362, the panels at x=265, the note at x=269, and
   the spectrum label at x=831, matching the original's measured
-  anchors within a few px. Remaining sub-6px deltas: the keyboard is
-  1410px wide vs the original's 1416px, the wheels sit ~10px left of
-  the original's, and the octave labels are tan `#c9a36a` as measured.
+  anchors within a few px. Remaining small deltas: the keyboard is
+  1410px wide vs the original's 1416px (6px), the wheels sit ~10px
+  left of the original's, and the octave labels are tan `#c9a36a` as
+  measured.
   On a 390px phone viewport the page has ~5px of horizontal overflow
   (pre-existing; the slider-row columns were narrowed to reduce it).
 - **Audio load.** The engine's `getViz` exposes a `load` field, but the

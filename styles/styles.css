@@ -498,7 +498,7 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
   .left-col, .centre-col, .right-col, .mid-row, .bottom-row { grid-column: 1; grid-row: auto; }
   .left-col, .centre-col, .right-col, .mid-row, .bottom-row { min-width: 0; }
   .slider-row input[type="range"] { min-width: 0; }
-  .slider-row { grid-template-columns: 88px 1fr 52px auto; }
+  .slider-row { grid-template-columns: 80px 1fr 60px auto; }
   .mid-row .panel { min-width: 0; }
   .centre-col { padding: 8px 0 0; }
   .mid-row { grid-template-columns: 1fr 1fr; }
