@@ -81,7 +81,7 @@ incompetech-fantasy-whistles/
 │   ├── CONTROLS.md             # every control, default, and engine mapping
 │   ├── DIFFERENCES.md          # reconstructions, assumptions, unverified items
 │   └── BUILD-SPEC.md           # the build brief this repo was built to
-└── .github/workflows/          # node tests + GitHub Pages deploy
+└── .github/workflows/          # node tests
 ```
 
 ## Documentation
