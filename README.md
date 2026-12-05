@@ -97,8 +97,7 @@ incompetech-fantasy-whistles/
 ├── documentation/
 │   ├── SOURCE-DISCOVERY.md     # how the original was found and recovered
 │   ├── CONTROLS.md             # every control, default, and engine mapping
-│   ├── DIFFERENCES.md          # deviations, corrections, unverified items
-│   └── BUILD-SPEC.md           # the build brief this repo is built to
+│   └── DIFFERENCES.md          # deviations, corrections, unverified items
 └── .github/workflows/          # node tests + GitHub Pages deploy
 ```
 

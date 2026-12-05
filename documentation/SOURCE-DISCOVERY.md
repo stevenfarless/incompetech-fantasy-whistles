@@ -84,20 +84,14 @@ filename plus one favicon link line.
 
 ## Verified control inventory (original page, v1.1)
 
-Seven instruments (Ocarina default, Bass Ocarina, Tin Whistle in C, Tin
-Whistle in D, Conical Whistle in D, Conic Tin Whistle in C, Tenor
-Recorder), range A4–F6 for the default. Room 30%, Room size 0.8 s,
-Volume 70%. Pitch: Breath drift 100%, Keep in tune 75%, Bend range 2 st,
-Tuning A 440.0 Hz. Articulation: Dynamics Velocity/Mod, Attack 60%,
-Chiff 100%, Release 50%. Vibrato: Depth 15%, Rate 5.2 Hz, Delayed 50%.
-Noise: Air 100%, Fingers 100%. On-screen keyboard A3–D7 (25 white
-keys), computer keys A=C5 through ;=E6 (Z/X shift octave), Pitch and
-Mod wheels, Expression pad, spectrum (100 Hz–12 kHz) and waveform
-displays, MIDI Learn (15 Learn buttons), Web MIDI (built-in mappings
-respond on any channel; learned mappings are channel-specific), pitch
-bend, channel and poly aftertouch, CC1/CC2/CC11, CC64, CC120/CC123,
-and the tools Copy settings, Export learned MIDI, Clear learned MIDI,
-Revert to defaults, Panic. Footer: `Version 1.1 / Kevin MacLeod ·
+The full control inventory — instruments, sliders, keyboard, wheels,
+pad, MIDI, tools — is in `CONTROLS.md`, which is the maintained
+reference. In short: seven instruments (Ocarina default), 15 sliders,
+on-screen keyboard A3–D7, computer keys A=C5 through ;=E6 (Z/X shift
+octave), Pitch and Mod wheels, Expression pad, spectrum (100 Hz–12
+kHz) and waveform displays, MIDI Learn (15 Learn buttons), and the
+tools Copy settings, Export learned MIDI, Clear learned MIDI, Revert
+to defaults, Panic. Footer: `Version 1.1 / Kevin MacLeod ·
 incompetech.com / License: CC0`.
 
 ## License
