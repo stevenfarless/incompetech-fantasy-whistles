@@ -72,9 +72,10 @@ AudioWorklet `addModule` needs http/https, so the app must be served
 - Single screen, no scroll at desktop size. Dark warm brown/black theme.
   Page bg sampled `#17120d` / header `#1d1610`; panels `#201913` with thin
   lighter border, rounded corners. Text pale cream/tan; title gold `#e8c26c`;
-  accent tan/gold `#c9a36a` (slider fill/knobs, held key, selected toggle,
-  toast bg). Slider unfilled track grey `#858585`. White keys cream `#eadcc2`;
-  black keys `#2a2118`; out-of-range keys muted `#1a140f`. Selected
+  accent tan/gold `#c9a36a` (slider fill/knobs, selected toggle,
+  toast bg); held key `#E8C27A`. Slider unfilled track grey `#858585`.
+  White keys cream `#eadcc2`; black keys `#2a2118`; out-of-range keys
+  muted white `#4A3E30`, black `#1a140f`. Selected
   instrument button `#6b4e26`; unselected `#2a2118`. "?" button `#4d2713`.
   (Hexes are screenshot-sampled, not computed styles — note that in DIFFERENCES.md.)
 - Title serif ~28px gold, top-left: `Fantasy Ensemble: Whistles`. Body small
@@ -82,15 +83,18 @@ AudioWorklet `addModule` needs http/https, so the app must be served
 - Header: title left; `MIDI Learn` pill, `MIDI` + grey dot, `?` at top right.
 - Left column: INSTRUMENT (7 buttons), range label under it, ROOM AND OUTPUT
   (Room, Room size, Volume), footer bottom-left.
-- Centre: large note name, horizontal cents tick-scale with centre tick
-  (green dot when sharp), `· cents` / `· Hz` readouts.
+- Centre: large note name (dim `#6B5A44` at rest, bright `#F3E2BF` while
+  sounding), horizontal cents tick-scale with 24px gold centre tick
+  over a `#3A2F22` line (orange `#F0A060` dot, shown only while
+  sounding), `· cents` / `· Hz` readouts.
 - Right: `SPECTRUM 100 Hz to 12 kHz` graph above `WAVEFORM` graph.
   Spectrum: log scale 100 Hz–12 kHz, 6 faint vertical gridlines, tan line,
   flat baseline at rest. Waveform: tan line, flat at rest, sine-like live.
   No numeric axis ticks on either.
-- Middle row, four panels left to right: PITCH, ARTICULATION, VIBRATO, NOISE.
-- Bottom row: Pitch and Mod vertical wheels left, on-screen keyboard centre,
-  Expression pad right.
+- Middle row, four panels left to right: PITCH, ARTICULATION, VIBRATO, NOISE
+  (164px tall).
+- Bottom row (128px tall): Pitch and Mod vertical wheels left, on-screen
+  keyboard centre, Expression pad right.
 - Sliders: thin track, tan fill left of knob, small round tan knob, value
   right-aligned in tan text. Double-click a slider resets it. Hover on a
   slider name shows its description (tooltips below).
@@ -148,10 +152,11 @@ AudioWorklet `addModule` needs http/https, so the app must be served
   - Expression pad: `Expression: computer keys velocity 102, breath 50%. Up and down is the breath (like the mod wheel), left and right the velocity of the computer keys.` (values live-update)
 
 ## Keyboard, wheels, pad
-- On-screen keyboard C4–C7; only the current instrument range is lit cream,
-  outside keys muted dark. White-key computer letters: A S D F G H J K L ;
-  (C5 under A, C6 under K). Black-key letters: W E T Y U O P. Held key turns
-  tan/gold. Clicking lower on a key gives a harder attack. Drag across keys
+- On-screen keyboard A3–D7 (25 white keys), 128px tall; only the current
+  instrument range is lit cream, outside keys muted (white `#4A3E30`,
+  black `#1a140f`). White-key computer letters: A S D F G H J K L ;
+  (C5 under A, C6 under K; C4/C5/C6/C7 octave labels under the C keys).
+  Black-key letters: W E T Y U O P. Held key turns `#E8C27A`. Clicking lower on a key gives a harder attack. Drag across keys
   to slur (overlapping notes). Computer-key mapping (from observed labels):
   A=C5, W=C#5, S=D5, E=D#5, D=E5, F=F5, T=F#5, G=G5, Y=G#5, H=A5, U=A#5,
   J=B5, K=C6, O=C#6, L=D6, P=D#6, ;=E6. Velocity for computer keys comes from

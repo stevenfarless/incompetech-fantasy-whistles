@@ -82,9 +82,10 @@ These keep their defaults and are included in the exported settings JSON:
 
 ## Keyboard, wheels, expression pad
 
-- On-screen keyboard C4–C7 (MIDI 60–96). Keys inside the current
-  instrument's range are lit cream; keys outside it are muted dark and
-  silent. Held keys turn tan/gold. Clicking lower on a key gives a harder
+- On-screen keyboard A3–D7 (MIDI 57–98), 25 white keys. Keys inside
+  the current instrument's range are lit cream; keys outside it are
+  muted (white #4A3E30, black #1A140F) and silent. Held keys turn
+  #E8C27A. Clicking lower on a key gives a harder
   attack. Dragging across keys slurs (overlapping notes).
 - Computer keys (labels shown on the keys): A=C5, W=C#5, S=D5, E=D#5, D=E5,
   F=F5, T=F#5, G=G5, Y=G#5, H=A5, U=A#5, J=B5, K=C6, O=C#6, L=D6, P=D#6,
@@ -98,8 +99,10 @@ These keep their defaults and are included in the exported settings JSON:
 
 ## Centre readout and graphs
 
-- Large note name (last sounding note; `C5` at rest), a horizontal cents
-  tick-scale with a centre tick (the dot turns green when sharp), and the
+- Large note name (last sounding note; `C5` at rest), dim #6B5A44 at
+  rest and bright #F3E2BF while sounding; a horizontal cents
+  tick-scale with a 24px gold centre tick over a #3A2F22 line (the
+  orange #F0A060 dot shows only while a note sounds), and the
   `· cents` / `· Hz` readouts, which show the live deviation and frequency
   while a note sounds and the `·` placeholders at rest.
 - Spectrum: log scale 100 Hz to 12 kHz, 6 faint vertical gridlines, tan

@@ -57,6 +57,15 @@ claimed to be the original's code; each item says what was done instead.
   state (`getViz` plus the engine's `cents` property). At rest the
   readouts show the `· cents` / `· Hz` placeholders and the last note
   name persists, as on the original.
+- **Keyboard and layout (measured).** Pixel scans of the original at
+  1920×1000: the on-screen keyboard spans A3–D7 (MIDI 57–98, 25 white
+  keys) and is 128px tall, as are the wheels and Expression pad; the
+  control panels are 164px tall. The note name is dim `#6B5A44` at rest
+  and bright `#F3E2BF` while sounding. The cents dot is orange
+  `#F0A060` and shows only while a note sounds (no dot at rest); the
+  centre tick is 24px gold `#E8C27A` over a `#3A2F22` scale line. Held
+  keys are `#E8C27A`; muted white keys `#4A3E30`, muted black keys
+  `#1A140F`.
 - **Audio load.** The engine's `getViz` exposes a `load` field, but the
   engine never updates it (it stays 0). The worklet measures its own
   `process()` time fraction instead and posts average and peak. The

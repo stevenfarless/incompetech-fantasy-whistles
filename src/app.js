@@ -187,6 +187,8 @@
     var dot = document.getElementById('centsDot');
     if (d.note > 0) noteEl.textContent = S.noteName(d.note);
     var sounding = d.gate > 0.02 || d.held > 0;
+    noteEl.classList.toggle('sounding', sounding);
+    dot.hidden = !sounding;
     if (sounding && d.f > 0) {
       var cents = Math.round(d.cents || 0);
       centsEl.textContent = (cents > 0 ? '+' : '') + cents + ' cents';
@@ -431,7 +433,7 @@
 
   // ---- keyboard -------------------------------------------------------------
   var keyEls = {};   // midi note -> element
-  var WHITE_LO = 60, WHITE_HI = 96; // C4..C7
+  var WHITE_LO = 57, WHITE_HI = 98; // A3..D7
   var OCTAVE_LABELS = { 60: 'C4', 72: 'C5', 84: 'C6', 96: 'C7' };
 
   function isBlack(note) { return [1, 3, 6, 8, 10].indexOf(note % 12) >= 0; }
