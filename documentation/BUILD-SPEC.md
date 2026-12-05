@@ -37,7 +37,7 @@ incompetech-fantasy-whistles/
 │   ├── SOURCE-DISCOVERY.md
 │   ├── CONTROLS.md
 │   └── DIFFERENCES.md
-└── .github/workflows/          # node tests workflow
+└── .github/workflows/          # node tests workflow + Pages deploy workflow
 ```
 No `assets/` audio: there are no samples. Do not duplicate the engine file;
 `index.html` / the worklet load it from

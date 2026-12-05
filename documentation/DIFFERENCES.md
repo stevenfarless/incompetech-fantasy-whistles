@@ -97,10 +97,6 @@ claimed to be the original's code; each item says what was done instead.
   recording, no EQ/chorus/delay.** None of these exist on the original.
 - **No `file://` support.** AudioWorklet `addModule` needs http/https;
   the app must be served (see README). This matches the engine README.
-- **No GitHub Pages deploy workflow.** The auto-deploy workflow was
-  removed so the repo cannot publish itself while it stays private.
-  Add it back only if the repo is made public and a live site is
-  approved.
 
 ## Documentation discrepancies in the original
 

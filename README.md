@@ -8,6 +8,7 @@ synthesis engine verbatim.
 - **License:** CC0 1.0 Universal (see `LICENSE`). All original code is
   public domain; the recreation code in this repo is also released
   under CC0.
+- **Live:** https://stevenfarless.github.io/incompetech-fantasy-whistles/
 
 ## What it is
 
@@ -81,7 +82,7 @@ incompetech-fantasy-whistles/
 │   ├── CONTROLS.md             # every control, default, and engine mapping
 │   ├── DIFFERENCES.md          # reconstructions, assumptions, unverified items
 │   └── BUILD-SPEC.md           # the build brief this repo was built to
-└── .github/workflows/          # node tests
+└── .github/workflows/          # node tests + GitHub Pages deploy
 ```
 
 ## Documentation
