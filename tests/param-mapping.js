@@ -1,76 +1,85 @@
-// Param-mapping test: every UI slider default maps to the engine PARAMS
-// default, every slider exists in the DOM, and the instrument list matches
-// the engine's TYPES. Static checks only; no browser needed.
+// The engine's parameters, instruments and the page's slider definitions,
+// read from the original files themselves (js/core.js for PARAMS/TYPES,
+// js/ui.js for the GROUPS slider table). The slider step is (max-min)/400,
+// computed in ui.js; the expected steps below are the ones the live page
+// shows (verified against the saved original page DOM).
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
+var vm = require('vm');
 
-var ROOT = path.join(__dirname, '..');
-var S = require('../src/settings.js');
-var engine = require('../original-source/Whistles-SynthesisCore/whistles-core.js');
+var core = require('../js/core.js')();
+var uiSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui.js'), 'utf8');
 
-function fail(msg) {
-  console.error('FAIL param-mapping: ' + msg);
-  process.exit(1);
+var failures = 0;
+function check(name, ok, extra) {
+  console.log((ok ? 'ok   ' : 'FAIL ') + name + (extra ? ' (' + extra + ')' : ''));
+  if (!ok) failures++;
 }
 
-var html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-var app = fs.readFileSync(path.join(ROOT, 'src', 'app.js'), 'utf8');
-var settingsSrc = fs.readFileSync(path.join(ROOT, 'src', 'settings.js'), 'utf8');
-var controls = fs.readFileSync(path.join(ROOT, 'documentation', 'CONTROLS.md'), 'utf8');
-
-// 1. All 20 engine params are in the shared defaults, with the engine default.
-var engineParams = Object.keys(engine.PARAMS);
-if (engineParams.length !== 20) fail('engine has ' + engineParams.length + ' params, expected 20');
-if (S.PARAM_ORDER.length !== 20) fail('PARAM_ORDER has ' + S.PARAM_ORDER.length + ' entries');
-engineParams.forEach(function (k) {
-  if (S.PARAM_ORDER.indexOf(k) < 0) fail('param ' + k + ' missing from PARAM_ORDER');
-  if (S.DEFAULTS[k] !== engine.PARAMS[k][2]) {
-    fail('default for ' + k + ' is ' + S.DEFAULTS[k] + ', engine says ' + engine.PARAMS[k][2]);
-  }
+// ---- 20 engine parameters with their defaults ----
+var EXPECTED_PARAMS = {
+  type: 0, breathSrc: 0, floor: 0.2, sens: 1, skill: 0.75, vib: 0.15,
+  vibRate: 5.2, autoVib: 0.5, legato: 1, tongue: 0.6, release: 0.5,
+  slop: 0.5, noise: 1, chiff: 1, inc: 1, bendRange: 2, tuneA: 440,
+  vol: 0.7, wet: 0.3, size: 0.4
+};
+var paramKeys = Object.keys(core.PARAMS);
+check('20 engine parameters', paramKeys.length === 20, paramKeys.length + ' found');
+Object.keys(EXPECTED_PARAMS).forEach(function (k) {
+  var spec = core.PARAMS[k];
+  check('param ' + k + ' default ' + EXPECTED_PARAMS[k],
+    !!spec && spec[2] === EXPECTED_PARAMS[k] && spec[0] <= spec[2] && spec[2] <= spec[1],
+    spec ? JSON.stringify(spec) : 'missing');
 });
 
-// 2. The 15 sliders exist in index.html with slider/value/learn ids,
-//    and their labels appear in CONTROLS.md.
-var SLIDERS = ['wet', 'size', 'vol', 'sens', 'skill', 'bendRange', 'tuneA',
-  'tongue', 'chiff', 'release', 'vib', 'vibRate', 'autoVib', 'noise', 'inc'];
-SLIDERS.forEach(function (p) {
-  ['slider-', 'value-', 'learn-'].forEach(function (prefix) {
-    if (html.indexOf('id="' + prefix + p + '"') < 0) {
-      fail('index.html is missing id="' + prefix + p + '"');
-    }
-  });
-  if (html.indexOf('data-param="' + p + '"') < 0) {
-    fail('index.html is missing data-param="' + p + '"');
-  }
-  if (app.indexOf(p + ':') < 0 && app.indexOf("'" + p + "'") < 0) {
-    fail('src/app.js does not reference slider param ' + p);
-  }
+// ---- 7 instruments with their ranges ----
+var EXPECTED_TYPES = [
+  ['Ocarina', 69, 89], ['Bass Ocarina', 58, 77], ['Tin Whistle in C', 72, 96],
+  ['Tin Whistle in D', 74, 98], ['Conical Whistle in D', 72, 98],
+  ['Conic Tin Whistle in C', 72, 98], ['Tenor Recorder', 60, 86]
+];
+check('7 instrument types', core.TYPES.length === 7);
+EXPECTED_TYPES.forEach(function (t, i) {
+  var got = core.TYPES[i];
+  check('type ' + i + ' ' + t[0] + ' ' + t[1] + '-' + t[2],
+    got && got.name === t[0] && got.lo === t[1] && got.hi === t[2],
+    got ? got.name + ' ' + got.lo + '-' + got.hi : 'missing');
 });
 
-// 3. Instrument names and ranges match the engine TYPES.
-if (engine.TYPES.length !== 7) fail('engine has ' + engine.TYPES.length + ' types, expected 7');
-engine.TYPES.forEach(function (t, i) {
-  var inst = S.INSTRUMENTS[i];
-  if (!inst) fail('INSTRUMENTS missing index ' + i);
-  if (inst.name !== t.name) fail('instrument ' + i + ' is ' + inst.name + ', engine says ' + t.name);
-  if (inst.lo !== t.lo || inst.hi !== t.hi) {
-    fail(inst.name + ' range is ' + inst.lo + '-' + inst.hi +
-      ', engine says ' + t.lo + '-' + t.hi);
-  }
-  if (html.indexOf(inst.name) < 0 && app.indexOf(inst.name) < 0 &&
-      settingsSrc.indexOf(inst.name) < 0) {
-    fail('instrument name ' + inst.name + ' appears nowhere in the app');
-  }
+// ---- 15 sliders, from ui.js GROUPS ----
+var m = uiSrc.match(/var GROUPS = (\{[\s\S]*?\n  \});/);
+check('GROUPS table found in ui.js', !!m);
+var pct = function (v) { return Math.round(v * 100) + '%'; };
+var GROUPS = vm.runInNewContext('(' + m[1] + ')', { pct: pct });
+var sliderCount = 0, sliderParams = [];
+Object.keys(GROUPS).forEach(function (g) {
+  GROUPS[g].forEach(function (s) { sliderCount++; sliderParams.push(s[0]); });
 });
-
-// 4. Every slider label is documented in CONTROLS.md.
-var LABELS = ['Room', 'Room size', 'Volume', 'Breath drift', 'Keep in tune',
-  'Bend range', 'Tuning A', 'Attack', 'Chiff', 'Release', 'Depth', 'Rate',
-  'Delayed', 'Air', 'Fingers'];
-LABELS.forEach(function (label) {
-  if (controls.indexOf(label) < 0) fail('CONTROLS.md does not document "' + label + '"');
+check('15 sliders across 5 groups', sliderCount === 15, sliderCount + ' found');
+check('5 slider groups', Object.keys(GROUPS).length === 5);
+['wet', 'size', 'vol', 'sens', 'skill', 'bendRange', 'tuneA', 'tongue',
+ 'chiff', 'release', 'vib', 'vibRate', 'autoVib', 'noise', 'inc'].forEach(function (k) {
+  check('slider for ' + k, sliderParams.indexOf(k) !== -1);
+  check('slider ' + k + ' is an engine param', k in core.PARAMS);
 });
+// Slider step is (max-min)/400; expected steps from the live original page.
+var EXPECTED_STEPS = { wet: 0.0025, size: 0.0025, vol: 0.0025, sens: 0.005,
+  skill: 0.0025, bendRange: 0.0275, tuneA: 0.1275, tongue: 0.0025,
+  chiff: 0.005, release: 0.0025, vib: 0.0025, vibRate: 0.0125,
+  autoVib: 0.0025, noise: 0.005, inc: 0.005 };
+Object.keys(EXPECTED_STEPS).forEach(function (k) {
+  var spec = core.PARAMS[k];
+  var step = (spec[1] - spec[0]) / 400;
+  check('slider ' + k + ' step ' + EXPECTED_STEPS[k],
+    Math.abs(step - EXPECTED_STEPS[k]) < 1e-12, 'computed ' + step);
+});
+// Room size formatter: size 0..1 -> decay 0.4..3.0 s, quadratic.
+var sizeFmt = GROUPS.gOut[1][2];
+check('Room size 0 -> 0.4 s', sizeFmt(0) === '0.4 s', sizeFmt(0));
+check('Room size 0.4 -> 0.8 s', sizeFmt(0.4) === '0.8 s', sizeFmt(0.4));
+check('Room size 1 -> 3.0 s', sizeFmt(1) === '3.0 s', sizeFmt(1));
 
-console.log('ok   param-mapping: 20 params match engine defaults; 15 sliders in DOM; 7 instruments match TYPES');
+if (failures > 0) { console.error(failures + ' check(s) failed'); process.exit(1); }
+console.log('param-mapping: all checks passed.');

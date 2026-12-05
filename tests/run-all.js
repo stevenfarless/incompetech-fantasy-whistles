@@ -6,6 +6,8 @@ var childProcess = require('child_process');
 var path = require('path');
 
 var TESTS = [
+  'verbatim.js',
+  'engine-equivalence.js',
   'export-format.js',
   'param-mapping.js',
   'worklet-processor.js',

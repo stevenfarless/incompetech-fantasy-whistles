@@ -1,56 +1,46 @@
-// Offline test: the app must load nothing from the network.
-// index.html, styles/ and src/ may contain no external URLs, no fetch(),
-// no @import, no CDN. The only https:// URLs allowed are the CC0 legal-code
-// link and the incompetech.com footer hyperlink (links, not loads).
+// The page must load nothing from outside itself: all scripts, styles and
+// the favicon are relative. The only absolute URL allowed is the footer
+// hyperlink to incompetech.com (navigation, not a load) and the CC0 legal
+// link inside code comments. Comments are stripped before scanning so a
+// URL mentioned in a comment does not count as a load.
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
 
 var ROOT = path.join(__dirname, '..');
+var FILES = ['index.html', 'style.css', 'js/core.js', 'js/audio.js', 'js/ui.js'];
 
-function fail(msg) {
-  console.error('FAIL offline: ' + msg);
-  process.exit(1);
+var failures = 0;
+function check(name, ok, extra) {
+  console.log((ok ? 'ok   ' : 'FAIL ') + name + (extra ? ' (' + extra + ')' : ''));
+  if (!ok) failures++;
 }
 
-function walk(dir, out) {
-  fs.readdirSync(dir).forEach(function (entry) {
-    var p = path.join(dir, entry);
-    var stat = fs.statSync(p);
-    if (stat.isDirectory()) walk(p, out);
-    else out.push(p);
-  });
-  return out;
+function stripComments(text, file) {
+  if (/\.js$/.test(file)) return text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  if (/\.css$/.test(file)) return text.replace(/\/\*[\s\S]*?\*\//g, '');
+  return text.replace(/<!--[\s\S]*?-->/g, '');
 }
 
-var files = [path.join(ROOT, 'index.html')]
-  .concat(walk(path.join(ROOT, 'styles'), []))
-  .concat(walk(path.join(ROOT, 'src'), []));
-files = files.filter(function (f) { return /\.(html|css|js)$/.test(f); });
-
-var ALLOWED_URLS = [
-  'https://creativecommons.org/publicdomain/zero/1.0/legalcode',
-  'https://incompetech.com/'
-];
-
-var checked = 0;
-files.forEach(function (file) {
-  var text = fs.readFileSync(file, 'utf8');
-  checked++;
-  var urls = text.match(/https?:\/\/[^\s"'<>)]+/g) || [];
-  urls.forEach(function (url) {
-    var clean = url.replace(/[.,;]+$/, '');
-    if (ALLOWED_URLS.indexOf(clean) < 0) {
-      fail(path.relative(ROOT, file) + ' contains external URL ' + clean);
-    }
-  });
-  if (/fetch\s*\(/.test(text)) fail(path.relative(ROOT, file) + ' calls fetch()');
-  if (/@import/i.test(text)) fail(path.relative(ROOT, file) + ' uses @import');
-  if (/\/\/cdn\./i.test(text)) fail(path.relative(ROOT, file) + ' references a CDN');
-  if (/src\s*=\s*["']https?:/i.test(text)) {
-    fail(path.relative(ROOT, file) + ' loads an external script');
-  }
+FILES.forEach(function (rel) {
+  var text = stripComments(fs.readFileSync(path.join(ROOT, rel), 'utf8'), rel);
+  var bad = [];
+  if (/src\s*=\s*["']https?:/.test(text)) bad.push('script/src to http(s)');
+  if (/<link[^>]*href\s*=\s*["']https?:/.test(text)) bad.push('link href to http(s)');
+  if (/@import/i.test(text)) bad.push('@import');
+  if (/url\(\s*["']?https?:/.test(text)) bad.push('url(http(s))');
+  if (/\bfetch\s*\(/.test(text)) bad.push('fetch(');
+  if (/XMLHttpRequest/.test(text)) bad.push('XMLHttpRequest');
+  if (/WebSocket/.test(text)) bad.push('WebSocket');
+  check(rel + ' loads nothing external', bad.length === 0, bad.join(', '));
 });
 
-console.log('ok   offline: ' + checked + ' files checked, no external loads');
+// Exactly one absolute hyperlink: the footer link to incompetech.com.
+var html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+var links = html.match(/<a [^>]*href="https:[^"]*"/g) || [];
+check('exactly one absolute hyperlink (footer link to incompetech.com)',
+  links.length === 1 && /incompetech\.com/.test(links[0]), links.join(' | '));
+
+if (failures > 0) { console.error(failures + ' check(s) failed'); process.exit(1); }
+console.log('offline: all checks passed.');
