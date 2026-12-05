@@ -361,7 +361,7 @@
     sendParam(param);
     if (param === 'wet') applyWet();
     if (param === 'size') scheduleRoomRebuild();
-    if (!fromMidi) saveState();
+    saveState();
   }
 
   function resetSlider(param) {
@@ -762,6 +762,7 @@
       var btn = learnEl(param);
       if (!btn) return;
       btn.addEventListener('click', function () {
+        if (!state.learnMode) return; // learning only happens with MIDI Learn on
         if (state.waitingLearn === param) {
           state.waitingLearn = null; // second click cancels
         } else {
@@ -802,12 +803,14 @@
 
   function copySettings() {
     var text = exportJSONString();
-    function done() { toast('Settings copied'); }
+    function ok() { toast('Settings copied'); }
+    function fail() { toast('Copy failed'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      navigator.clipboard.writeText(text).then(ok, function () { if (fallbackCopy(text)) ok(); else fail(); });
+    } else if (fallbackCopy(text)) {
+      ok();
     } else {
-      fallbackCopy(text);
-      done();
+      fail();
     }
   }
 
@@ -818,8 +821,10 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
     document.body.removeChild(ta);
+    return !!copied;
   }
 
   function exportLearnedMidi() {
@@ -848,6 +853,12 @@
     S.PARAM_ORDER.forEach(function (k) { sendParam(k); });
     selectInstrument(0, true);
     refreshAllSliders();
+    state.padVel = 102;
+    state.padBreath = 0.5;
+    state.modWheel = 0;
+    refreshPadDot();
+    if (modWheel) modWheel.apply(0, false);
+    if (state.settings.breathSrc >= 0.5) send({ t: 'control', v: state.padBreath });
     applyWet();
     scheduleRoomRebuild();
     saveState();
@@ -954,6 +965,15 @@
       if (note === undefined) return;
       delete heldKeys[ev.code];
       releaseKey(note);
+    });
+
+    // A note held when the window loses focus must not stick sounding.
+    window.addEventListener('blur', function () {
+      Object.keys(heldKeys).forEach(function (code) {
+        releaseKey(heldKeys[code]);
+        delete heldKeys[code];
+      });
+      endPointerNotes();
     });
 
     // Header.

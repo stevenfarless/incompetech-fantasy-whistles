@@ -35,7 +35,8 @@ claimed to be the original's code; each item says what was done instead.
 
 - **Room.** The original room implementation is unknown. This repo uses
   a generated stereo impulse reverb (exponentially decaying noise) with
-  a wet/dry mix from `wet` and a decay length of `size` × 2 seconds,
+  a reverb send level from `wet` (dry stays at unity; `wet` scales the
+  convolver output) and a decay length of `size` × 2 seconds,
   followed by a DynamicsCompressor as the output limiter. The UI
   mappings (Room % → `wet`, Room size seconds → `size` on a 0–2 s scale)
   are inferred from the defaults (30% = 0.3, 0.8 s = 0.4).
@@ -59,6 +60,9 @@ claimed to be the original's code; each item says what was done instead.
   octave up, so the instruments sit an octave lower on your keyboard",
   so incoming MIDI notes are transposed +12 semitones into the engine.
   This was not verified live with a MIDI device.
+- **Learned CCs are channel-agnostic.** A CC learned to a slider
+  responds on any MIDI channel. The built-in CC mappings (CC1/CC2/CC11
+  and the rest) are channel 1 only.
 - **Export learned MIDI `learn` shape.** The verified export format
   covers the empty-`learn` case byte-for-byte. With mappings learned,
   this repo writes `{ "<engine param>": <CC number> }`. That shape was
