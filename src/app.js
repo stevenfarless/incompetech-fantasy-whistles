@@ -58,7 +58,7 @@
     controller: '',
     padVel: 102,          // 0..127, computer-key velocity
     padBreath: 0.5,       // 0..1, breath from the expression pad
-    modWheel: 0,          // 0..1
+    modWheel: 0.5,        // 0..1
     learnMode: false,
     waitingLearn: null,   // param currently waiting for a CC, or null
     started: false
@@ -193,14 +193,10 @@
       hzEl.textContent = d.f.toFixed(1) + ' Hz';
       var pos = 50 + clamp(d.cents || 0, -50, 50);
       dot.style.left = pos + '%';
-      dot.classList.toggle('sharp', (d.cents || 0) > 0.5);
-      dot.classList.remove('rest');
     } else {
       centsEl.textContent = '· cents';
       hzEl.textContent = '· Hz';
       dot.style.left = '50%';
-      dot.classList.remove('sharp');
-      dot.classList.add('rest');
     }
   }
 
@@ -260,8 +256,14 @@
     if (analyser) {
       if (!timeData) timeData = new Uint8Array(analyser.fftSize);
       analyser.getByteTimeDomainData(timeData);
-      for (var i = 0; i < timeData.length; i++) {
-        var px = (i / (timeData.length - 1)) * w.w;
+      // Zoom: draw only enough samples for ~7 cycles at the sounding
+      // pitch, so the wave reads like the original's instead of a
+      // dense band. fftSize stays 2048 for the spectrum.
+      var f = (lastViz && lastViz.f > 0) ? lastViz.f : 523;
+      var win = Math.max(64, Math.min(timeData.length,
+        Math.round(7 * actx.sampleRate / f)));
+      for (var i = 0; i < win; i++) {
+        var px = (i / (win - 1)) * w.w;
         var py = (timeData[i] / 255) * (w.h - 2) + 1;
         if (i === 0) wctx.moveTo(px, py); else wctx.lineTo(px, py);
       }
@@ -395,6 +397,24 @@
   }
 
   // ---- instruments ----------------------------------------------------------
+  // Small inline SVG glyphs approximating the originals' instrument icons.
+  var INST_ICONS = [
+    // Ocarina: rounded body with finger holes.
+    '<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><ellipse cx="11" cy="7.5" rx="8.5" ry="5" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1" fill="#e8dcc0"/><circle cx="12" cy="8.5" r="1" fill="#e8dcc0"/><circle cx="15.5" cy="6" r="1" fill="#e8dcc0"/></svg>',
+    // Bass Ocarina: larger rounded body, more holes.
+    '<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><ellipse cx="11" cy="7" rx="9.5" ry="6" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="7" cy="5.5" r="1" fill="#e8dcc0"/><circle cx="11" cy="8.5" r="1" fill="#e8dcc0"/><circle cx="14.5" cy="5" r="1" fill="#e8dcc0"/><circle cx="16.5" cy="9" r="0.9" fill="#e8dcc0"/></svg>',
+    // Tin Whistle in C: straight tube with holes.
+    '<svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="5" width="22" height="4" rx="1" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="7" cy="7" r="1" fill="#e8dcc0"/><circle cx="11" cy="7" r="1" fill="#e8dcc0"/><circle cx="15" cy="7" r="1" fill="#e8dcc0"/><circle cx="19" cy="7" r="1" fill="#e8dcc0"/></svg>',
+    // Tin Whistle in D: straight tube with holes.
+    '<svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="5" width="22" height="4" rx="1" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="7" cy="7" r="1" fill="#e8dcc0"/><circle cx="11" cy="7" r="1" fill="#e8dcc0"/><circle cx="15" cy="7" r="1" fill="#e8dcc0"/><circle cx="19" cy="7" r="1" fill="#e8dcc0"/></svg>',
+    // Conical Whistle in D: tapered tube with holes.
+    '<svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polygon points="1,5.5 23,4 23,10 1,8.5" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="7" cy="7" r="1" fill="#e8dcc0"/><circle cx="11" cy="7" r="1" fill="#e8dcc0"/><circle cx="15" cy="7" r="1" fill="#e8dcc0"/><circle cx="19" cy="7" r="1" fill="#e8dcc0"/></svg>',
+    // Conic Tin Whistle in C: tapered tube with holes.
+    '<svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polygon points="1,5.5 23,4 23,10 1,8.5" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="7" cy="7" r="1" fill="#e8dcc0"/><circle cx="11" cy="7" r="1" fill="#e8dcc0"/><circle cx="15" cy="7" r="1" fill="#e8dcc0"/><circle cx="19" cy="7" r="1" fill="#e8dcc0"/></svg>',
+    // Tenor Recorder: tube with mouthpiece block and holes.
+    '<svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="5.5" width="4" height="3" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><rect x="5" y="5" width="18" height="4" rx="1" fill="none" stroke="#e8dcc0" stroke-width="1.3"/><circle cx="10" cy="7" r="1" fill="#e8dcc0"/><circle cx="14" cy="7" r="1" fill="#e8dcc0"/><circle cx="18" cy="7" r="1" fill="#e8dcc0"/></svg>'
+  ];
+
   function selectInstrument(index, silent) {
     state.settings.type = index;
     sendParam('type');
@@ -855,9 +875,9 @@
     refreshAllSliders();
     state.padVel = 102;
     state.padBreath = 0.5;
-    state.modWheel = 0;
+    state.modWheel = 0.5;
     refreshPadDot();
-    if (modWheel) modWheel.apply(0, false);
+    if (modWheel) modWheel.apply(0.5, false);
     if (state.settings.breathSrc >= 0.5) send({ t: 'control', v: state.padBreath });
     applyWet();
     scheduleRoomRebuild();
@@ -925,7 +945,13 @@
     S.INSTRUMENTS.forEach(function (inst, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = inst.name;
+      var ic = document.createElement('span');
+      ic.className = 'inst-icon';
+      ic.innerHTML = INST_ICONS[i];
+      b.appendChild(ic);
+      var t = document.createElement('span');
+      t.textContent = inst.name;
+      b.appendChild(t);
       b.addEventListener('click', function () { selectInstrument(i, false); });
       list.appendChild(b);
     });
