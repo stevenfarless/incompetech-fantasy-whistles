@@ -238,7 +238,7 @@
       if (!freqData) freqData = new Float32Array(analyser.frequencyBinCount);
       analyser.getFloatFrequencyData(freqData);
       var nyq = actx.sampleRate / 2;
-      var minDb = -136, maxDb = 0;
+      var minDb = -110, maxDb = 0;
       for (var x = 0; x <= s.w; x++) {
         var f = 100 * Math.pow(120, x / s.w);
         var bin = Math.min(freqData.length - 1, Math.floor(f / nyq * freqData.length));
