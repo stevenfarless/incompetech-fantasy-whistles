@@ -73,7 +73,7 @@ main {
   grid-template-rows: auto auto auto;
   column-gap: 16px;
   row-gap: 46px;
-  padding: 8px 12px 10px;
+  padding: 38px 12px 10px;
   align-items: start;
 }
 .top-row { display: contents; }
@@ -139,7 +139,7 @@ main {
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  padding-top: 57px;
+  padding-top: 64px;
   min-width: 0;
 }
 .note-line {
@@ -194,7 +194,7 @@ main {
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 19px;
   min-height: 0;
 }
 .graph { flex: 0 0 auto; display: flex; flex-direction: column; }
