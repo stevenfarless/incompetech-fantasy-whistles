@@ -54,16 +54,28 @@
     </div>
 
     <div class="centre-col">
-      <div id="noteName">C5</div>
+      <div class="note-line">
+        <div id="noteName">C5</div>
+        <div id="readouts"><span id="centsOut">· cents</span><span id="hzOut">· Hz</span></div>
+      </div>
       <div id="centsScale" aria-hidden="true">
         <div class="tick" style="left:0%"></div>
-        <div class="tick" style="left:25%"></div>
+        <div class="tick" style="left:7.14%"></div>
+        <div class="tick" style="left:14.29%"></div>
+        <div class="tick" style="left:21.43%"></div>
+        <div class="tick" style="left:28.57%"></div>
+        <div class="tick" style="left:35.71%"></div>
+        <div class="tick" style="left:42.86%"></div>
         <div class="tick centre" style="left:50%"></div>
-        <div class="tick" style="left:75%"></div>
+        <div class="tick" style="left:57.14%"></div>
+        <div class="tick" style="left:64.29%"></div>
+        <div class="tick" style="left:71.43%"></div>
+        <div class="tick" style="left:78.57%"></div>
+        <div class="tick" style="left:85.71%"></div>
+        <div class="tick" style="left:92.86%"></div>
         <div class="tick" style="left:100%"></div>
-        <div id="centsDot" class="rest"></div>
+        <div id="centsDot"></div>
       </div>
-      <div id="readouts"><span id="centsOut">· cents</span><span id="hzOut">· Hz</span></div>
     </div>
 
     <div class="right-col">
@@ -176,15 +188,20 @@
 
   <div class="bottom-row">
     <div class="wheels">
-      <div class="wheel" id="pitchWheel" title="Pitch bend (half-holing). Drag; it springs back.">
-        <div class="wheel-track"></div>
-        <div class="wheel-thumb"></div>
+      <div class="wheel-col">
+        <div class="wheel" id="pitchWheel" title="Pitch bend (half-holing). Drag; it springs back.">
+          <div class="wheel-track"></div>
+          <div class="wheel-thumb"></div>
+        </div>
+        <span class="wheel-label">Pitch</span>
       </div>
-      <div class="wheel" id="modWheel" title="Mod wheel: the breath in Mod (CC1) mode. Drag to move it.">
-        <div class="wheel-track"></div>
-        <div class="wheel-thumb"></div>
+      <div class="wheel-col">
+        <div class="wheel" id="modWheel" title="Mod wheel: the breath in Mod (CC1) mode. Drag to move it.">
+          <div class="wheel-track"></div>
+          <div class="wheel-thumb"></div>
+        </div>
+        <span class="wheel-label">Mod</span>
       </div>
-      <div class="wheel-labels"><span>Pitch</span><span>Mod</span></div>
     </div>
     <div id="keyboard" aria-label="Keyboard"></div>
     <div class="pad-wrap">

@@ -27,17 +27,19 @@ header {
   align-items: center;
   justify-content: space-between;
   background: #1d1610;
-  padding: 4px 16px;
+  height: 56px;
   flex: 0 0 auto;
+  padding: 0 0 0 16px;
+  border-bottom: 1px solid #2a2118;
 }
 header h1 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
   color: #e8c26c;
   letter-spacing: 0.01em;
 }
-.header-controls { display: flex; align-items: center; gap: 14px; }
+.header-controls { display: flex; align-items: center; align-self: stretch; gap: 14px; }
 .pill {
   background: transparent;
   border: 1px solid #c9a36a;
@@ -49,42 +51,46 @@ header h1 {
 .midi-dot { color: #858585; white-space: nowrap; }
 .midi-dot.live { color: #c9a36a; }
 .help-btn {
-  width: 30px; height: 30px;
-  border-radius: 50%;
+  align-self: stretch;
+  width: 56px;
   border: none;
-  background: #4d2713;
+  border-left: 1px solid #3a2f22;
+  border-radius: 0;
+  background: transparent;
   color: #e8dcc0;
-  font-size: 16px;
+  font-size: 18px;
 }
 
-/* ---- layout ---- */
+/* ---- layout ----
+   Top-packed like the original: header, then the top band (sidebar |
+   note | graphs), then the control panels, then wheels + keyboard +
+   Expression, with empty dark space below. The left column spans all
+   three bands so its footer sits beside the keyboard. */
 main {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 12px 10px;
-}
-.top-row {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 250px 1fr 360px;
-  gap: 6px;
-}
-.mid-row {
   flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 250px 520px 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 16px;
+  row-gap: 64px;
+  padding: 8px 12px 10px;
+  align-items: start;
+}
+.top-row { display: contents; }
+.mid-row {
+  grid-column: 2 / 4;
+  grid-row: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 14px;
 }
 .bottom-row {
-  flex: 0 0 auto;
+  grid-column: 2 / 4;
+  grid-row: 3;
   display: grid;
-  grid-template-columns: 120px 1fr 160px;
-  gap: 6px;
-  align-items: stretch;
+  grid-template-columns: 110px 1fr 120px;
+  gap: 14px;
+  align-items: start;
 }
 
 .panel {
@@ -93,31 +99,52 @@ main {
   border-radius: 8px;
   padding: 7px 10px;
 }
-.left-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.left-col {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
 .left-col .panel { flex: 0 0 auto; }
 .left-col footer { margin-top: auto; font-size: 11px; color: #b39b6d; }
 .left-col footer p { margin: 1px 0; }
 
-#instrumentList { display: flex; flex-direction: column; gap: 3px; }
+#instrumentList { display: flex; flex-direction: column; gap: 4px; }
 #instrumentList button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   text-align: left;
   background: #2a2118;
   border: 1px solid #3a2f22;
   border-radius: 4px;
-  padding: 3px 9px;
+  padding: 7px 9px;
   font-size: 12px;
   color: #e8dcc0;
 }
 #instrumentList button.selected { background: #6b4e26; border-color: #6b4e26; }
+.inst-icon { display: inline-flex; flex: 0 0 auto; }
+.inst-icon svg { display: block; }
 #rangeLabel { margin: 3px 0 0; color: #b39b6d; font-size: 11px; }
 
 /* ---- centre readout ---- */
 .centre-col {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-top: 90px;
   min-width: 0;
+}
+.note-line {
+  display: flex;
+  align-items: center;
+  gap: 110px;
 }
 #noteName {
   font-family: Georgia, "Times New Roman", serif;
@@ -127,9 +154,9 @@ main {
 }
 #centsScale {
   position: relative;
-  width: min(420px, 90%);
+  width: 100%;
   height: 20px;
-  margin-top: 14px;
+  margin-top: 20px;
 }
 #centsScale .tick {
   position: absolute;
@@ -139,34 +166,39 @@ main {
   background: rgba(201, 163, 106, 0.55);
   transform: translateX(-50%);
 }
-#centsScale .tick.centre { height: 12px; background: #c9a36a; }
+#centsScale .tick.centre { height: 14px; background: #c9a36a; }
 #centsDot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 10px; height: 10px;
+  width: 12px; height: 12px;
   border-radius: 50%;
-  background: #c9a36a;
+  background: #8ab661;
   transform: translate(-50%, -50%);
 }
-#centsDot.sharp { background: #8ab661; }
-#centsDot.rest { opacity: 0.45; }
-#readouts { margin-top: 8px; color: #b39b6d; font-size: 13px; }
-#readouts span + span { margin-left: 18px; }
+#readouts { color: #b39b6d; font-size: 14px; white-space: nowrap; }
+#readouts span + span { margin-left: 36px; }
 
 /* ---- graphs ---- */
-.right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.graph { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.right-col {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.graph { flex: 0 0 auto; display: flex; flex-direction: column; }
 .graph h3 { margin-bottom: 4px; }
 .graph-sub { color: #b39b6d; letter-spacing: 0.02em; text-transform: none; font-weight: 400; }
 .graph canvas {
-  flex: 1 1 auto;
-  min-height: 0;
   width: 100%;
-  background: #201913;
-  border: 1px solid #3a2f22;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
+#spectrum { height: 120px; }
+#waveform { height: 34px; }
 
 /* ---- sliders ---- */
 .slider-row {
@@ -236,10 +268,11 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
 .toggle button.selected { background: #c9a36a; border-color: #c9a36a; color: #17120d; }
 
 /* ---- wheels, keyboard, pad ---- */
-.wheels { display: flex; gap: 10px; align-items: stretch; }
+.wheels { display: flex; gap: 10px; align-items: flex-start; }
+.wheel-col { display: flex; flex-direction: column; flex: 1; gap: 4px; }
 .wheel {
   position: relative;
-  flex: 1;
+  height: 90px;
   background: #201913;
   border: 1px solid #3a2f22;
   border-radius: 8px;
@@ -264,21 +297,18 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
   border-radius: 4px;
 }
 .wheel.spring .wheel-thumb { transition: bottom 0.18s ease-out; }
-.wheel-labels {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
+.wheel-label {
   color: #b39b6d;
   font-size: 12px;
+  text-align: center;
 }
 
 #keyboard {
   position: relative;
-  background: #201913;
-  border: 1px solid #3a2f22;
-  border-radius: 8px;
-  padding: 6px;
-  min-height: 120px;
+  height: 90px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -292,7 +322,7 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
   border-radius: 0 0 4px 4px;
 }
 #keyboard .white:last-child { border-right: none; }
-#keyboard .blacks { position: absolute; top: 6px; left: 6px; right: 6px; height: calc(62% - 4px); pointer-events: none; }
+#keyboard .blacks { position: absolute; top: 0; left: 0; right: 0; height: 62%; pointer-events: none; }
 #keyboard .black {
   position: absolute;
   top: 0;
@@ -319,8 +349,7 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
 .pad-wrap { display: flex; flex-direction: column; gap: 4px; }
 #exprPad {
   position: relative;
-  flex: 1;
-  min-height: 120px;
+  height: 90px;
   background: #14100b;
   border: 1px solid #3a2f22;
   border-radius: 8px;
@@ -445,7 +474,9 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
 
 @media (max-width: 900px) {
   body { overflow: auto; }
-  .top-row { grid-template-columns: 1fr; }
+  main { grid-template-columns: 1fr; row-gap: 12px; }
+  .left-col, .centre-col, .right-col, .mid-row, .bottom-row { grid-column: 1; grid-row: auto; }
+  .centre-col { padding-top: 8px; }
   .mid-row { grid-template-columns: 1fr 1fr; }
   .bottom-row { grid-template-columns: 80px 1fr 120px; }
   .help-cols { grid-template-columns: 1fr; }
