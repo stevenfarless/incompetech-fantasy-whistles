@@ -46,9 +46,11 @@ claimed to be the original's code; each item says what was done instead.
 - **Spectrum and waveform.** Drawn from an AnalyserNode on the dry
   worklet output (pre-room), plus `Engine.prototype.getViz` for the note
   name, frequency, cents, and held-note count. The spectrum uses float
-  dB data (-90 to 0 dB, log 100 Hz to 12 kHz) with an 8192-point FFT,
+  dB data (-136 to 0 dB, log 100 Hz to 12 kHz) with an 8192-point FFT,
   chosen because it renders the fundamental as the sharp spike the
-  original shows; the waveform draws only enough samples for ~7 cycles
+  original shows; the -136 dB floor was measured live while holding C5
+  (breath-noise median -111 dB) so the floor sits ~18% up the canvas
+  like the original. The waveform draws only enough samples for ~7 cycles
   at the sounding pitch. The original's exact tap point, FFT size, and
   smoothing are unknown.
 - **Note readout.** Frequency and cents come from the engine's live

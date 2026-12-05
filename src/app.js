@@ -238,7 +238,7 @@
       if (!freqData) freqData = new Float32Array(analyser.frequencyBinCount);
       analyser.getFloatFrequencyData(freqData);
       var nyq = actx.sampleRate / 2;
-      var minDb = -90, maxDb = 0;
+      var minDb = -136, maxDb = 0;
       for (var x = 0; x <= s.w; x++) {
         var f = 100 * Math.pow(120, x / s.w);
         var bin = Math.min(freqData.length - 1, Math.floor(f / nyq * freqData.length));
@@ -432,6 +432,7 @@
   // ---- keyboard -------------------------------------------------------------
   var keyEls = {};   // midi note -> element
   var WHITE_LO = 60, WHITE_HI = 96; // C4..C7
+  var OCTAVE_LABELS = { 60: 'C4', 72: 'C5', 84: 'C6', 96: 'C7' };
 
   function isBlack(note) { return [1, 3, 6, 8, 10].indexOf(note % 12) >= 0; }
 
@@ -454,6 +455,13 @@
         lab.className = 'key-letter';
         lab.textContent = letter;
         el.appendChild(lab);
+      }
+      if (OCTAVE_LABELS[note]) {
+        var oct = document.createElement('span');
+        oct.className = 'key-octave';
+        oct.textContent = OCTAVE_LABELS[note];
+        el.appendChild(oct);
+        el.classList.add('has-octave');
       }
       el.addEventListener('pointerdown', onKeyPointerDown);
       el.addEventListener('pointerenter', onKeyPointerEnter);

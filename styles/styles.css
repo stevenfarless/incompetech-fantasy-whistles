@@ -346,6 +346,16 @@ input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; backgro
 }
 .black .key-letter { color: #eadcc2; bottom: 8px; }
 
+.key-octave {
+  position: absolute;
+  left: 50%; bottom: 2px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #6f5f45;
+  pointer-events: none;
+}
+.key.has-octave .key-letter { bottom: 14px; }
+
 .pad-wrap { display: flex; flex-direction: column; gap: 4px; }
 #exprPad {
   position: relative;
