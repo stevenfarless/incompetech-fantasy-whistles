@@ -1,0 +1,1 @@
+{"description":"Standalone recreation of the Incompetech Fantasy Ensemble Whistles web instrument (v1.1, CC0).","engines":{"node":">=18"},"license":"CC0-1.0","name":"incompetech-fantasy-whistles","private":true,"scripts":{"test":"node tests/run-all.js"},"version":"1.1.0"}
